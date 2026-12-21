@@ -7,10 +7,11 @@ on:
 
 jobs:
   build-and-push:
+    needs: baseTags
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        tag: [bookworm, alpine, slim, trixie]
+        tag: ${{ fromJSON(needs.baseTags.outputs.data) }}
 
     steps:
     - name: Checkout

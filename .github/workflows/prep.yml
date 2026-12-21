@@ -1,0 +1,13 @@
+on:
+  push:
+    branches: ["*"]
+
+jobs:
+  baseTags:
+    runs-on: ubuntu-latest
+    outputs:
+      data: ${{ steps.load.outputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: load
+        run: echo "data=$(jq -c . docker/baseTags.json)" >> $GITHUB_OUTPUT

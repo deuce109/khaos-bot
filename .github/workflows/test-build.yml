@@ -7,11 +7,12 @@ on:
 
 jobs:
   test-build:
+    needs: baseTags
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        tag: [bookworm, alpine, slim, trixie]
+        tag: ${{ fromJSON(needs.baseTags.outputs.data) }}
 
     steps:
     - name: Checkout
