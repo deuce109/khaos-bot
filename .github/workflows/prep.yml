@@ -12,3 +12,5 @@ jobs:
       - uses: actions/checkout@v4
       - id: read-tags
         run: echo "tags=$(jq -c . docker/baseTags.json)" >> $GITHUB_OUTPUT
+      - name: Display tags
+        run: 'echo "Tags matrix: ${{ steps.read-tags.outputs.tags }}"'
