@@ -8,6 +8,7 @@ jobs:
   test-build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         tag: [bookworm, alpine, slim, trixie]
 
