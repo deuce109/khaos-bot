@@ -6,8 +6,12 @@ on:
   workflow_dispatch:
 
 jobs:
+
+  build-tags:
+    uses: ./.github/workflows/prep.yml
+
   test-build:
-    needs: baseTags
+    needs: build-tags
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

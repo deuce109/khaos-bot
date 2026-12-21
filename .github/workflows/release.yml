@@ -6,8 +6,12 @@ on:
       - created
 
 jobs:
+
+  build-tags:
+    uses: ./.github/workflows/prep.yml
+
   build-and-push:
-    needs: baseTags
+    needs: build-tags
     runs-on: ubuntu-latest
     strategy:
       matrix:

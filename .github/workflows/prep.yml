@@ -1,9 +1,10 @@
+name: Shared prep workflow
+
 on:
-  push:
-    branches: ["*"]
+  workflow_call:
 
 jobs:
-  baseTags:
+  build-tags:
     runs-on: ubuntu-latest
     outputs:
       data: ${{ steps.load.outputs.data }}
