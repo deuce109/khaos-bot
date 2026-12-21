@@ -15,8 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        tag: ${{ fromJSON(needs.baseTags.outputs.data) }}
+      matrix: ${{ fromJSON(needs.build-tags.outputs.data) }}
 
     steps:
     - name: Checkout
