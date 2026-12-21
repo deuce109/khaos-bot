@@ -7,8 +7,8 @@ jobs:
   build-tags:
     runs-on: ubuntu-latest
     outputs:
-      data: ${{ steps.load.outputs.data }}
+      tags: ${{ steps.load.outputs.tags }}
     steps:
       - uses: actions/checkout@v4
       - id: load
-        run: echo "data=$(jq -c . docker/baseTags.json)" >> $GITHUB_OUTPUT
+        run: echo "tags=$(jq -c . docker/baseTags.json)" >> $GITHUB_OUTPUT
