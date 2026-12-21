@@ -2,7 +2,6 @@
     "alpine",
     "trixie",
     "bookworm",
-    "trixie-slim",
-    "bookworm-slim",
-    "alpine-slim"
+    "slim-trixie",
+    "slim-bookworm"
 ]}
