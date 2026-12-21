@@ -3,20 +3,28 @@ ARG TAG=alpine
 FROM python:${TAG}
 WORKDIR /app
 
-USER root
-
 ENV PACKAGE_LIST="/opt/khaos-bot/plugins/packages.txt"
+ENV PLUGIN_DIR="/opt/khaos-bot/plugins"
+
+USER root
 
 COPY ./requirements.txt ./
 
 COPY ./bot ./bot
 COPY ./main.py ./main.py
-COPY ./startup ./
+COPY ./startup ./startup
 
-RUN sh /app/install-pip.sh
+RUN sh /app/startup/install-pip.sh
 
-VOLUME /opt/khaos-bot/
+VOLUME /opt/khaos-bot/data
+VOLUME /opt/khaos-bot/plugins
 
-RUN pip install -r ./requirements.txt
+RUN  addgroup -g 1000 -S python && adduser -u 1000 -S -D -G python python &&\
+     mkdir -p /app/bot/plugins/ &&\
+     chmod 777 /app/bot/plugins &&\
+     chmod 777 /app/startup/docker-start.sh &&\
+     chown -R python:python /app
 
-ENTRYPOINT [ "sh", "/app/docker-start.sh" ]
+USER python
+
+ENTRYPOINT [ "sh", "/app/startup/docker-start.sh" ]

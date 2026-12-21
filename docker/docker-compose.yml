@@ -1,23 +1,18 @@
 services:
   khaos-bot:
-    image: deuce109/khaos-bot:latest
+
     volumes:
-    - ../../khaos-bot-plugins/:/etc/khaos-bot/plugins
+      - D:/Docker Data/khaos-bot/data:/opt/khaos-bot/data
+      - D:/Docker Data/khaos-bot/plugins:/opt/khaos-bot/plugins
+    environment:
+      - TZ=America/Chicago
+      - PLUGIN_DIR=/opt/khaos-bot/plugins
+      - DATA_DIR=/opt/khaos-bot/data
     secrets:
-      - discord-bot-token
-    deploy:
-      mode: global
-      update_config:
-        parallelism: 1
-        delay: 10s
-        order: start-first
-      rollback_config:
-        parallelism: 0
-        delay: 0s
-        order: start-first
-      restart_policy:
-        condition: on-failure
+      - KHAOS_BOT_TOKEN
+    image: khaos-bot:alpine
+
 
 secrets:
-  discord-bot-token:
+  KHAOS_BOT_TOKEN:
     external: true

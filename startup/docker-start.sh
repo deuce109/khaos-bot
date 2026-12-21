@@ -2,15 +2,32 @@
 
 /bin/sh ./detect-os.sh
 
-if [ -d "/opt/khaos-bot/plugins" ]; then
+: "${PLUGIN_DIR:=/opt/khaos-bot/plugins}"
+
+
+
+if [ -d "${PLUGIN_DIR}" ]; then
     mkdir -p /app/bot/plugins
-    cp /opt/khaos-bot/plugins/*.py /app/bot/plugins
+    find "${PLUGIN_DIR}" -maxdepth 1 -name "*.py" -exec cp {} /app/bot/plugins/ +
+
+
+    if [ -f "${PLUGIN_DIR}/packages.txt" ]; then
+        PACKAGE_LIST=`cat ${PLUGIN_DIR}/packages.txt | tr -s '\n' ' ' || echo ""`
+
+        if [ -n "${PACKAGE_LIST}" ]; then
+            sh /app/startup/package-install.sh $PACKAGE_LIST
+        fi
+    fi
 fi
 
-if [ -f "/opt/khaos-bot/plugins/requirements.txt" ]; then
-    pip3 install -r /opt/khaos-bot/plugins/requirements.txt
+
+
+
+
+if [ -f "${PLUGIN_DIR}/requirements.txt" ]; then
+    pip3 install -r "${PLUGIN_DIR}/requirements.txt"
 else
-    touch /opt/khaos-bot/plugins/requirements.txt
+    touch "${PLUGIN_DIR}/requirements.txt"
 fi
 
 python3 /app/main.py
