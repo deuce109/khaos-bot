@@ -14,12 +14,13 @@ COPY ./bot ./bot
 COPY ./main.py ./main.py
 COPY ./startup ./startup
 
-RUN sh /app/startup/install-pip.sh
+RUN
 
 VOLUME /opt/khaos-bot/data
 VOLUME /opt/khaos-bot/plugins
 
-RUN  addgroup -g 1000 -S python && adduser -u 1000 -S -D -G python python &&\
+RUN  sh /app/startup/install-pip.sh &&\
+     sh /app/startup/adduser.sh &&\
      mkdir -p /app/bot/plugins/ &&\
      chmod 777 /app/bot/plugins &&\
      chmod 777 /app/startup/docker-start.sh &&\
