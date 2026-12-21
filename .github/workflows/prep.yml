@@ -2,6 +2,10 @@ name: Shared prep workflow
 
 on:
   workflow_call:
+    outputs:
+      tags_matrix:
+        description: 'Matrix of tags to build'
+        value: ${{ jobs.build-tags.outputs.tags_matrix }}
 
 jobs:
   build-tags:
