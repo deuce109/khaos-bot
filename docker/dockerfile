@@ -1,6 +1,6 @@
 ARG TAG=alpine
 
-FROM python:${TAG}
+FROM python:python3.14-${TAG}
 WORKDIR /app
 
 ENV PACKAGE_LIST="/opt/khaos-bot/plugins/packages.txt"
