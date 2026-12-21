@@ -7,14 +7,14 @@ on:
 
 jobs:
 
-  build-tags:
+  read-tags:
     uses: ./.github/workflows/prep.yml
 
   build-and-push:
-    needs: build-tags
+    needs: read-tags
     runs-on: ubuntu-latest
     strategy:
-      matrix: ${{ fromJSON(needs.build-tags.outputs.tags_matrix) }}
+      matrix: ${{ fromJSON(needs.read-tags.outputs.tags_matrix) }}
 
     steps:
     - name: Checkout
