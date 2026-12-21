@@ -14,12 +14,10 @@ COPY ./bot ./bot
 COPY ./main.py ./main.py
 COPY ./startup ./startup
 
-RUN
-
 VOLUME /opt/khaos-bot/data
 VOLUME /opt/khaos-bot/plugins
 
-RUN  sh /app/startup/install-pip.sh &&\
+RUN  pip install -r requirements.txt &&\
      sh /app/startup/adduser.sh &&\
      mkdir -p /app/bot/plugins/ &&\
      chmod 777 /app/bot/plugins &&\
